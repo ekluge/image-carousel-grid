@@ -3,6 +3,8 @@
 A standalone, dependency-free interactive guide to building image carousels
 and grids.
 
+**Live page:** https://ekluge.github.io/image-carousel-grid/
+
 ## Run
 
 Requires Node.js 20 or newer. No installation step is needed.
