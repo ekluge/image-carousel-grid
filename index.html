@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>Image carousel/grid - An interactive layout guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <div class="page-heading">
+      <div><h1>Image carousel/grid</h1></div>
+      <button id="layout-toggle" type="button" class="layout-toggle" aria-pressed="false" aria-label="Show controls above the example" title="Show controls above the example"><svg class="icon-top" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><rect x="3.5" y="3.5" width="13" height="3.5" rx=".75" class="fill"/></svg><svg class="icon-side" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><rect x="3.5" y="3.5" width="4" height="9" rx=".75" class="fill"/></svg></button>
+    </div>
+    <div class="workspace">
+      <aside class="controller" aria-label="Carousel parameters">
+        <div class="controller-title"><h2>Configure</h2><button id="reset" type="button" class="text-button">Reset <span aria-hidden="true">&#8634;</span></button></div>
+        <form id="controls">
+          <section class="control-section section-content">
+            <h3>Content</h3>
+            <label class="range-label" for="count">Number of images <output id="count-value" for="count">8</output></label>
+            <input id="count" name="count" type="range" min="1" max="24" value="8">
+            <div class="range-ends"><span>1 image</span><span>24 images</span></div>
+          </section>
+          <section class="control-section section-layout">
+            <h3>Layout behavior</h3>
+            <fieldset><legend>Overflow</legend><div class="segmented"><label><input type="radio" name="overflow" value="carousel" checked><span>Carousel</span></label><label><input type="radio" name="overflow" value="wrap"><span>Grid</span></label></div></fieldset>
+            <fieldset id="alignment-control"><legend>Alignment</legend><div class="segmented icon-segmented"><label title="Align left"><input type="radio" name="alignment" value="left" checked><span><svg class="align-icon" viewBox="0 0 21 19" aria-hidden="true"><rect x="0" y="0" width="12" height="4" rx=".5"/><rect x="0" y="7.5" width="21" height="4" rx=".5"/><rect x="0" y="15" width="12" height="4" rx=".5"/></svg><span class="sr-only">Align left</span></span></label><label title="Align center"><input type="radio" name="alignment" value="center"><span><svg class="align-icon" viewBox="0 0 21 19" aria-hidden="true"><rect x="4.5" y="0" width="12" height="4" rx=".5"/><rect x="0" y="7.5" width="21" height="4" rx=".5"/><rect x="4.5" y="15" width="12" height="4" rx=".5"/></svg><span class="sr-only">Align center</span></span></label><label title="Distribute, last row left"><input type="radio" name="alignment" value="distribute"><span><svg class="align-icon" viewBox="0 0 21 19" aria-hidden="true"><rect x="0" y="0" width="21" height="4" rx=".5"/><rect x="0" y="7.5" width="21" height="4" rx=".5"/><rect x="0" y="15" width="12" height="4" rx=".5"/></svg><span class="sr-only">Distribute, last row left</span></span></label><label title="Distribute, last row centered"><input type="radio" name="alignment" value="distribute-center"><span><svg class="align-icon" viewBox="0 0 21 19" aria-hidden="true"><rect x="0" y="0" width="21" height="4" rx=".5"/><rect x="0" y="7.5" width="21" height="4" rx=".5"/><rect x="4.5" y="15" width="12" height="4" rx=".5"/></svg><span class="sr-only">Distribute, last row centered</span></span></label><label title="Distribute all rows"><input type="radio" name="alignment" value="distribute-all"><span><svg class="align-icon" viewBox="0 0 21 19" aria-hidden="true"><rect x="0" y="0" width="21" height="4" rx=".5"/><rect x="0" y="7.5" width="21" height="4" rx=".5"/><rect x="0" y="15" width="6" height="4" rx=".5"/><rect x="15" y="15" width="6" height="4" rx=".5"/></svg><span class="sr-only">Distribute all rows</span></span></label></div></fieldset>
+            <p class="hint" id="alignment-hint">Visible when a row has room to spare.</p>
+            <div id="spacing" hidden>
+              <fieldset><legend>Distribute using</legend><div class="segmented"><label><input type="radio" name="distribution" value="gap" checked><span>Flex gap</span></label><label><input type="radio" name="distribution" value="scale"><span>Image scale</span></label><label><input type="radio" name="distribution" value="both"><span>Both</span></label></div></fieldset>
+              <label class="range-label" for="gapMin">Minimum gap <output id="gapMin-value" for="gapMin">24 px</output></label>
+              <input id="gapMin" name="gapMin" type="range" min="0" max="64" step="1" value="24">
+              <div id="gap-max-control">
+                <label class="range-label" for="gapMax">Maximum gap <output id="gapMax-value" for="gapMax">64 px</output></label>
+                <input id="gapMax" name="gapMax" type="range" min="24" max="160" step="1" value="64">
+              </div>
+              <div id="image-max-control" hidden>
+                <label class="range-label" for="imageMax">Maximum image width <output id="imageMax-value" for="imageMax">150 px</output></label>
+                <input id="imageMax" name="imageMax" type="range" min="40" max="480" step="1" value="150">
+              </div>
+            </div>
+          </section>
+          <section class="control-section section-sizing">
+            <h3>Image sizing</h3>
+            <fieldset><legend class="sr-only">Image size mode</legend><div class="segmented"><label><input type="radio" name="sizeMode" value="fixed" checked><span>Fixed</span></label><label><input type="radio" name="sizeMode" value="scalable"><span>Scalable</span></label></div></fieldset>
+            <div id="fixed-sizing"><label class="range-label" for="size">Image width <output id="size-value" for="size">150 px</output></label><input id="size" name="size" type="range" min="40" max="320" step="1" value="150"></div>
+            <div id="scalable-sizing" hidden>
+              <label class="range-label" for="min">Minimum width <output id="min-value" for="min">75 px</output></label><input id="min" name="min" type="range" min="40" max="320" value="75">
+              <label class="range-label" for="max">Maximum width <output id="max-value" for="max">150 px</output></label><input id="max" name="max" type="range" min="40" max="480" value="150">
+            </div>
+            <fieldset><legend>Aspect ratio</legend><div class="segmented"><label><input type="radio" name="ratio" value="original"><span>Original</span></label><label><input type="radio" name="ratio" value="1 / 1"><span>1:1</span></label><label><input type="radio" name="ratio" value="4 / 3"><span>4:3</span></label><label><input type="radio" name="ratio" value="16 / 9" checked><span>16:9</span></label></div></fieldset>
+            <p class="hint" id="size-hint">Height follows each image's own proportions.</p>
+          </section>
+        </form>
+      </aside>
+      <div class="main-column">
+        <section class="preview-stage" id="stage" aria-label="Example">
+            <div id="example" class="carousel-parent">
+              <div class="example-header"><h3 id="example-title">Featured gift cards</h3><div class="navigation" id="navigation"><button id="previous" type="button" class="arrow" aria-label="Previous images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button id="next" type="button" class="arrow" aria-label="Next images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+              <div id="track" class="carousel-track" role="region" aria-label="Example image carousel" tabindex="0"></div>
+              <div id="gripper" class="gripper" role="slider" tabindex="0" aria-label="Resize parent width" aria-valuemin="320" aria-valuemax="1600" aria-valuenow="861" aria-valuetext="861 px"><span></span></div>
+            </div>
+        </section>
+      </div>
+    </div>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
