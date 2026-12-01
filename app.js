@@ -81,7 +81,7 @@ function render() {
     for (let i = 0; i < config.count; i++) {
       const [src, alt] = images[i % images.length];
       const image = document.createElement("img");
-      image.src = `/images/${src}`;
+      image.src = `images/${src}`;
       image.alt = alt;
       image.draggable = false;
       fragment.append(image);
